@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P&O Cruises - Shore Excursions</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #F5F0E8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .nav { background: #fff; padding: 12px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e0e0e0; }
+  .nav .logo { display: flex; align-items: center; gap: 8px; }
+  .nav .logo .star { color: #C9963B; font-size: 20px; }
+  .nav .logo span { color: #00224F; font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: #00224F; text-decoration: none; font-size: 13px; font-weight: 500; }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-right .btn { background: #00224F; color: #fff; padding: 8px 20px; border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; }
+
+  .breadcrumb { padding: 16px 40px; font-size: 12px; color: #888; background: #fff; border-bottom: 1px solid #eee; }
+  .breadcrumb a { color: #00224F; text-decoration: none; }
+
+  .content { max-width: 1000px; margin: 24px auto; padding: 0 20px; }
+  .page-header { margin-bottom: 8px; }
+  .page-header h1 { color: #00224F; font-size: 26px; font-family: Georgia, serif; font-weight: 400; }
+  .page-header .sub { color: #888; font-size: 14px; margin-top: 4px; }
+
+  /* Personalisation banner */
+  .personalised-banner { background: linear-gradient(135deg, #EB1000, #c40d00); color: #fff; padding: 14px 24px; border-radius: 8px; margin: 20px 0; display: flex; align-items: center; gap: 12px; }
+  .personalised-banner .icon { font-size: 20px; }
+  .personalised-banner .text { font-size: 14px; font-weight: 600; }
+  .personalised-banner .sub-text { font-size: 12px; opacity: 0.9; font-weight: 400; }
+
+  /* Excursion cards */
+  .excursion-card { background: #fff; border-radius: 10px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; }
+  .excursion-img { width: 280px; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; text-align: center; padding: 20px; }
+  .excursion-img .port { position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.5); color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .excursion-img .duration { position: absolute; bottom: 16px; left: 16px; background: rgba(0,0,0,0.5); color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 10px; }
+  .excursion-body { flex: 1; padding: 24px; display: flex; flex-direction: column; }
+  .excursion-body h3 { color: #00224F; font-size: 18px; margin-bottom: 6px; }
+  .excursion-body .desc { color: #666; font-size: 13px; line-height: 1.6; flex: 1; }
+  .excursion-body .tags { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .excursion-body .tag { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .tag-saved { background: #FFEDED; color: #EB1000; }
+  .tag-viewed { background: #FFF5E6; color: #C9963B; }
+  .tag-popular { background: #E8F4FD; color: #1473E6; }
+  .excursion-pricing { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1px solid #f0f0f0; }
+  .excursion-pricing .price { color: #00224F; font-size: 22px; font-weight: 700; }
+  .excursion-pricing .per { color: #888; font-size: 12px; }
+  .excursion-pricing .btn { background: #00224F; color: #fff; padding: 10px 28px; border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
+  .excursion-pricing .btn.saved { background: #fff; color: #00224F; border: 2px solid #00224F; }
+
+  .availability { color: #EB1000; font-size: 12px; font-weight: 600; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="logo"><span class="star">✦</span><span>P&O CRUISES</span></div>
+    <div class="nav-links">
+      <a href="#">Destinations</a><a href="#">On board</a><a href="#">Discover cruising</a><a href="#">Help</a><a href="#">My cruises</a><a href="#">Deals</a>
+    </div>
+    <div class="nav-right"><a href="#" class="btn">Find a cruise</a></div>
+  </div>
+
+  <div class="breadcrumb">
+    <a href="#">My Booking</a> &nbsp;›&nbsp; <a href="#">K618</a> &nbsp;›&nbsp; Shore Excursions
+  </div>
+
+  <div class="content">
+    <div class="page-header">
+      <h1>Shore Excursions for K618</h1>
+      <div class="sub">Western Mediterranean — Arvia — 2–16 Aug 2026 &nbsp;|&nbsp; Day 6: Civitavecchia (Rome) &nbsp;·&nbsp; Day 7: La Spezia &nbsp;·&nbsp; Day 9: Barcelona</div>
+    </div>
+
+    <div class="personalised-banner">
+      <div class="icon">◎</div>
+      <div>
+        <div class="text">Based on your browsing — Recommended for you</div>
+        <div class="sub-text">We've prioritised the excursions you spent the most time viewing</div>
+      </div>
+    </div>
+
+    <!-- Card 1 - Saved in basket -->
+    <div class="excursion-card">
+      <div class="excursion-img" style="background:url(exc-amalfi.jpg) center/cover;">
+        <div class="port">Civitavecchia (Rome)</div>
+        <div class="duration">⏱ Full day · 10 hrs</div>
+      </div>
+      <div class="excursion-body">
+        <h3>Amalfi Coast Scenic Tour</h3>
+        <div class="desc">Journey along the stunning Amalfi coastline to Positano and Ravello. Take in the pastel villages perched on cliff faces, stop for limoncello tasting, and enjoy lunch with a sea view. A highlight for families and first-time visitors to the region.</div>
+        <div class="tags">
+          <span class="tag tag-saved">SAVED IN YOUR BASKET</span>
+          <span class="tag tag-popular">80% BOOKED</span>
+        </div>
+        <div class="excursion-pricing">
+          <div><div class="price">£189<span style="font-size:13px;font-weight:400;color:#888;">pp</span></div><div class="per">4 guests = £756</div></div>
+          <button class="btn saved">✓ In Your Basket</button>
+        </div>
+        <div class="availability">⚠ Only 12 places remaining for your sailing</div>
+      </div>
+    </div>
+
+    <!-- Card 2 - Viewed -->
+    <div class="excursion-card">
+      <div class="excursion-img" style="background:url(exc-cinque.jpg) center/cover;">
+        <div class="port">La Spezia</div>
+        <div class="duration">⏱ Half day · 5 hrs</div>
+      </div>
+      <div class="excursion-body">
+        <h3>Cinque Terre Boat Trip</h3>
+        <div class="desc">Cruise along the Ligurian coast to the colourful villages of Cinque Terre. See Riomaggiore, Manarola and Vernazza from the water before landing for free time to explore, shop and enjoy fresh seafood by the harbour.</div>
+        <div class="tags">
+          <span class="tag tag-viewed">YOU VIEWED THIS</span>
+        </div>
+        <div class="excursion-pricing">
+          <div><div class="price">£149<span style="font-size:13px;font-weight:400;color:#888;">pp</span></div><div class="per">4 guests = £596</div></div>
+          <button class="btn">Add to Basket</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="excursion-card">
+      <div class="excursion-img" style="background:url(exc-barcelona.jpg) center/cover;">
+        <div class="port">Barcelona</div>
+        <div class="duration">⏱ Half day · 4 hrs</div>
+      </div>
+      <div class="excursion-body">
+        <h3>Barcelona Gothic Quarter Walking Tour</h3>
+        <div class="desc">Discover Barcelona's atmospheric Gothic Quarter with an expert guide. Explore the medieval streets, visit the cathedral, and learn the stories behind one of Europe's most fascinating neighbourhoods. Ideal for families with older children.</div>
+        <div class="tags">
+          <span class="tag tag-popular">FAMILY FRIENDLY</span>
+        </div>
+        <div class="excursion-pricing">
+          <div><div class="price">£69<span style="font-size:13px;font-weight:400;color:#888;">pp</span></div><div class="per">4 guests = £276</div></div>
+          <button class="btn">Add to Basket</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P&O Cruises × Adobe — A Carnival UK Customer Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== viewport-base: fixed 1920×1080 stage ===== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#0b1730;font-family:'Source Sans 3',system-ui,sans-serif;}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:#0b1730;}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;
+  background:linear-gradient(160deg,#F4F7FB 0%,#FFFFFF 55%,#EEF2F9 100%);}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;
+  pointer-events:none;transition:opacity .5s ease;}
+.slide.active{visibility:visible;opacity:1;pointer-events:auto;z-index:1;}
+*{box-sizing:border-box;}
+:root{
+  --navy:#173A87; --navy-deep:#0E2A5E; --ink:#15203A; --grey:#5B6573; --soft:#8A94A6;
+  --gold:#B0903B; --gold-lt:#C9A24A; --line:#E2E8F2; --red:#EB1000;
+}
+/* ===== shared chrome ===== */
+.eyebrow{font-size:18px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);}
+.mvp-pill{position:absolute;top:54px;right:64px;z-index:8;font-size:16px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:#fff;background:var(--gold);padding:9px 22px;border-radius:999px;box-shadow:0 6px 18px rgba(176,144,59,.35);}
+.mvp-pill.post{background:var(--navy);box-shadow:0 6px 18px rgba(23,58,135,.32);}
+.mvp-pill.live::after{content:" · LIVE";color:#CFF6DD;}
+.stagebar{position:absolute;left:120px;bottom:60px;display:flex;gap:10px;z-index:6;}
+.stagebar .st{font-size:15px;font-weight:600;color:var(--soft);background:#EEF1F7;border:1px solid var(--line);padding:8px 20px;border-radius:8px;}
+.stagebar .st.on{color:#fff;background:var(--navy);border-color:var(--navy);}
+.persona{position:absolute;left:120px;bottom:120px;display:flex;align-items:center;gap:14px;z-index:6;}
+.persona .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;
+  background:linear-gradient(150deg,var(--navy),var(--navy-deep));box-shadow:0 4px 12px rgba(14,42,94,.3);}
+.persona .av.gold{background:linear-gradient(150deg,var(--gold-lt),var(--gold));}
+.persona .nm{font-size:19px;font-weight:600;color:var(--ink);}
+.adobe-foot{position:absolute;right:60px;bottom:58px;height:26px;z-index:6;opacity:.9;}
+.adobe-foot img{height:100%;display:block;}
+.numdisc{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:700;
+  background:linear-gradient(150deg,var(--gold-lt),var(--gold));box-shadow:0 8px 20px rgba(176,144,59,.4);}
+/* ===== entrance anims ===== */
+@keyframes rise{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+@keyframes pop{from{opacity:0;transform:scale(.7);}to{opacity:1;transform:scale(1);}}
+.slide.active .a1{animation:rise .7s .10s both cubic-bezier(.22,1,.36,1);}
+.slide.active .a2{animation:rise .7s .22s both cubic-bezier(.22,1,.36,1);}
+.slide.active .a3{animation:rise .7s .34s both cubic-bezier(.22,1,.36,1);}
+.slide.active .a4{animation:rise .7s .46s both cubic-bezier(.22,1,.36,1);}
+.slide.active .a5{animation:rise .7s .58s both cubic-bezier(.22,1,.36,1);}
+.slide.active .a6{animation:rise .7s .70s both cubic-bezier(.22,1,.36,1);}
+.slide.active .fp{animation:fade .9s .2s both;}
+.slide.active .pp{animation:pop .6s .5s both cubic-bezier(.22,1,.36,1);}
+/* ===== COVER ===== */
+.cover{display:grid;place-items:center;text-align:center;background:#fff;}
+.cover .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 78% 12%,rgba(176,144,59,.20),transparent 50%),radial-gradient(ellipse at 12% 92%,rgba(23,58,135,.12),transparent 52%);pointer-events:none;}
+.cover .wave{position:absolute;left:0;right:0;bottom:0;height:240px;pointer-events:none;}
+.cover .wave svg{width:100%;height:100%;display:block;}
+.cover .eyebrow{position:absolute;top:70px;left:50%;transform:translateX(-50%);}
+.cv-lock{display:flex;align-items:center;gap:54px;margin-bottom:34px;}
+.cv-lock .po{height:158px;display:block;}
+.cv-lock .x{font-size:52px;color:#C4CCDA;font-weight:300;}
+.cv-lock .ad{height:78px;}
+.cv-rule{width:120px;height:3px;background:var(--gold);margin:6px auto 30px;border-radius:2px;}
+.cv-title{font-size:128px;font-weight:300;color:var(--navy);line-height:.98;letter-spacing:-.01em;margin:0;}
+.cv-sub{font-size:34px;font-weight:600;color:var(--gold);margin:18px 0 0;letter-spacing:.02em;}
+.cv-meta{font-size:20px;color:var(--soft);margin-top:26px;letter-spacing:.22em;text-transform:uppercase;}
+/* ===== story (left column) ===== */
+.story{position:absolute;left:120px;top:108px;width:710px;z-index:5;}
+.story .htitle{font-size:58px;font-weight:700;color:var(--navy);line-height:1.02;margin:20px 0 20px;letter-spacing:-.01em;}
+.story .narr{font-size:24px;line-height:1.5;color:var(--grey);margin:0 0 20px;}
+.hero-fig{font-size:72px;font-weight:300;color:var(--navy);margin:0 0 8px;letter-spacing:-.01em;}
+.quote{border-left:4px solid var(--gold);background:#FBF7EE;padding:15px 22px;border-radius:0 10px 10px 0;font-size:22px;font-style:italic;color:var(--navy);margin:0 0 22px;}
+.emma-lab{font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 8px;}
+.prodcard{background:#EEF2F8;border:1px solid var(--line);border-radius:12px;padding:15px 20px;font-size:19px;line-height:1.45;color:var(--ink);margin:0 0 20px;}
+.takeaway{border-left:4px solid var(--navy);padding:6px 0 6px 18px;font-size:21px;font-weight:700;color:var(--navy);line-height:1.4;}
+.foot-note{position:absolute;left:120px;bottom:188px;font-size:14px;letter-spacing:.06em;color:var(--soft);}
+/* ===== screen (right pane) ===== */
+.screen{position:absolute;right:90px;top:118px;width:940px;height:846px;z-index:4;}
+.browser{width:100%;height:100%;background:#fff;border-radius:16px;border:1px solid #DCE3EE;box-shadow:0 30px 70px rgba(16,32,70,.20);overflow:hidden;display:flex;flex-direction:column;}
+.bbar{height:44px;background:#F1F4F9;border-bottom:1px solid #E4E9F2;display:flex;align-items:center;gap:8px;padding:0 16px;flex-shrink:0;}
+.bbar .d{width:11px;height:11px;border-radius:50%;}
+.bbar .u{margin-left:18px;font-size:14px;color:#7A8498;background:#fff;border:1px solid #E4E9F2;border-radius:6px;padding:5px 14px;}
+.mockframe{flex:1;width:100%;border:0;background:#fff;}
+.po-head{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #EEF1F6;}
+.po-head .lg{height:34px;}.po-head .nav{display:flex;gap:20px;font-size:14px;color:var(--navy);font-weight:600;}
+.po-banner{background:#EAF3EC;color:#2E7D4F;font-size:13px;text-align:center;padding:7px;border-bottom:1px solid #DCEAE0;}
+.results{padding:18px 22px;display:flex;flex-direction:column;gap:14px;overflow:hidden;}
+.rcount{font-size:13px;color:#8A94A6;}
+.rcard{display:flex;gap:16px;border:1px solid #E9EDF4;border-radius:12px;padding:14px;box-shadow:0 4px 14px rgba(16,32,70,.05);}
+.rcard .ph{width:200px;height:118px;border-radius:8px;flex-shrink:0;background:linear-gradient(160deg,#7FB7D8,#9ED0C5 60%,#cfe8b8);position:relative;overflow:hidden;}
+.rcard .ph:after{content:none;}
+.rcard .info{flex:1;}.rcard h4{margin:2px 0 8px;font-size:21px;color:var(--ink);}
+.rcard .meta{font-size:14px;color:var(--grey);line-height:1.5;}
+.rcard .price{float:right;text-align:right;}.rcard .price .p{font-size:26px;font-weight:700;color:var(--navy);}.rcard .price .s{font-size:12px;color:var(--soft);}
+.rcard .cta{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:7px 16px;border-radius:6px;}
+.rcard.hot{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,144,59,.25),0 8px 22px rgba(176,144,59,.18);}
+/* dark data card (reveal + stitch) */
+.datacard{width:100%;height:100%;background:linear-gradient(160deg,#163566,#0E2247 70%,#0a1c3d);border-radius:18px;box-shadow:0 34px 80px rgba(10,28,61,.45);padding:54px 56px;color:#fff;position:relative;overflow:hidden;}
+.datacard .gleam{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%,rgba(176,144,59,.20),transparent 55%);}
+.chain{display:flex;justify-content:space-between;align-items:flex-start;position:relative;margin-bottom:46px;}
+.chain:before{content:"";position:absolute;left:24px;right:24px;top:27px;height:2px;background:rgba(255,255,255,.18);}
+.node{display:flex;flex-direction:column;align-items:center;gap:10px;width:96px;position:relative;z-index:2;}
+.node .disc{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;}
+.node.key .disc{background:var(--gold);border-color:var(--gold-lt);box-shadow:0 0 0 6px rgba(176,144,59,.22);}
+.node .disc svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;}
+.node .lb{font-size:13px;color:rgba(255,255,255,.78);text-align:center;}
+.tar{font-size:17px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:6px;}
+.big{font-size:148px;font-weight:300;line-height:.9;letter-spacing:-.02em;margin:0;}
+.subrev{display:flex;gap:70px;margin-top:30px;}.subrev .k{font-size:17px;color:rgba(255,255,255,.7);}.subrev .v{font-size:40px;font-weight:600;}
+.prev{margin-top:34px;font-size:19px;color:rgba(255,255,255,.55);}
+/* generic light info panel (right pane) */
+.panel{width:100%;height:100%;background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(16,32,70,.14);padding:44px 46px;overflow:hidden;}
+.panel h3{margin:0 0 22px;font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+.knows{display:flex;flex-direction:column;gap:14px;margin-bottom:30px;}
+.knows .row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:12px;font-size:21px;}
+.knows .row .k{color:var(--grey);} .knows .row .v{color:var(--ink);font-weight:700;}
+.scores{display:flex;gap:40px;}
+.score{flex:1;text-align:center;background:linear-gradient(160deg,#F6F4EC,#fff);border:1px solid rgba(176,144,59,.3);border-radius:16px;padding:26px;}
+.score .pct{font-size:74px;font-weight:300;color:var(--navy);line-height:1;}
+.score .lab{font-size:18px;color:var(--grey);margin-top:8px;}
+/* offer ranking */
+.offers{display:flex;flex-direction:column;gap:14px;}
+.offer{display:flex;align-items:center;gap:18px;border:1px solid var(--line);border-radius:14px;padding:18px 22px;background:#fff;}
+.offer .rk{width:40px;height:40px;border-radius:50%;background:#EEF1F7;color:var(--grey);display:grid;place-items:center;font-weight:700;font-size:18px;flex-shrink:0;}
+.offer .ot{font-size:22px;color:var(--ink);font-weight:600;}.offer .os{font-size:15px;color:var(--soft);margin-top:3px;}
+.offer.top{border-color:var(--gold);background:linear-gradient(120deg,#FBF7EC,#fff);box-shadow:0 10px 26px rgba(176,144,59,.18);}
+.offer.top .rk{background:var(--gold);color:#fff;}
+.offer .badge{margin-left:auto;background:var(--gold);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;}
+/* exec dashboard tiles */
+.kpigrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;height:100%;}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 14px 34px rgba(16,32,70,.08);display:flex;flex-direction:column;justify-content:center;}
+.kpi .v{font-size:50px;font-weight:300;color:var(--navy);line-height:1;}
+.kpi .l{font-size:18px;color:var(--grey);margin-top:10px;line-height:1.35;}
+.kpi.dark{background:linear-gradient(160deg,#163566,#0E2247);border:0;}.kpi.dark .v{color:#fff;}.kpi.dark .l{color:rgba(255,255,255,.75);}
+.kpi .spark{height:36px;margin-top:14px;}
+/* agents list */
+.agents{display:flex;flex-direction:column;gap:16px;}
+.agent{border:1px solid var(--line);border-radius:14px;padding:18px 22px;background:#fff;box-shadow:0 8px 20px rgba(16,32,70,.06);}
+.agent .an{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px;}
+.agent .aq{font-size:19px;color:var(--ink);line-height:1.4;}.agent .aq b{color:var(--navy);}
+/* ===== persona intro ===== */
+.pintro{position:absolute;inset:0;display:flex;align-items:center;gap:70px;padding:0 130px;}
+.portrait{width:520px;height:760px;border-radius:26px;flex-shrink:0;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(16,32,70,.22);
+  background:linear-gradient(160deg,var(--navy),var(--navy-deep));display:grid;place-items:center;}
+.portrait.g{background:linear-gradient(160deg,#caa24c,#8a6c25);}
+.portrait .ini{font-size:280px;font-weight:300;color:rgba(255,255,255,.92);}
+.portrait .tag{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+.portrait .pimg{position:absolute;left:0;right:0;bottom:0;top:40px;width:100%;height:calc(100% - 40px);object-fit:contain;object-position:center bottom;z-index:1;}
+.av.emma{background:#0E2A5E url('persona-emma.png') center -6px/150% no-repeat;color:transparent;}
+.pcard .av.emma{background:#0E2A5E url('persona-emma.png') center -8px/150% no-repeat;color:transparent;}
+.pbody{flex:1;}
+.pbody .pk{font-size:18px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+.pbody h2{font-size:84px;font-weight:300;color:var(--navy);margin:6px 0 4px;line-height:1;}
+.pbody .pr{font-size:26px;color:var(--grey);margin:0 0 28px;}
+.pblock{margin-bottom:20px;}
+.pblock .bl{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);font-weight:700;margin-bottom:6px;}
+.pblock .bt{font-size:21px;color:var(--ink);line-height:1.45;}
+.chips{display:flex;flex-wrap:wrap;gap:10px;}
+.chips span{background:#EEF2F8;border:1px solid var(--line);color:var(--navy);font-size:16px;font-weight:600;padding:8px 16px;border-radius:999px;}
+/* ===== three perspectives ===== */
+.tp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.tp h2{font-size:64px;font-weight:300;color:var(--navy);margin:0 0 56px;}
+.tp .row{display:flex;gap:34px;}
+.pcard{width:430px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:38px 34px;box-shadow:0 22px 54px rgba(16,32,70,.12);text-align:center;}
+.pcard .av{width:104px;height:104px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;color:#fff;font-size:46px;font-weight:300;background:linear-gradient(150deg,var(--navy),var(--navy-deep));}
+.pcard .av.g{background:linear-gradient(150deg,var(--gold-lt),var(--gold));}
+.pcard .nm{font-size:30px;font-weight:700;color:var(--ink);}
+.pcard .rl{font-size:18px;color:var(--gold);font-weight:700;letter-spacing:.04em;margin:4px 0 16px;}
+.pcard .ds{font-size:19px;color:var(--grey);line-height:1.5;min-height:140px;}
+.pcard .tg{margin-top:14px;display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:999px;}
+.tg.mvp{background:var(--gold);color:#fff;}.tg.cja{background:var(--navy);color:#fff;}.tg.post{background:#E7ECF5;color:var(--navy);}
+/* ===== journey overview (animated wave) ===== */
+.journey{position:absolute;inset:0;background:linear-gradient(170deg,#0E2A5E 0%,#173A87 55%,#1E57A8 100%);overflow:hidden;}
+.journey .sea{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 18%,rgba(140,190,255,.18),transparent 55%);}
+.journey h2{position:absolute;top:84px;left:120px;font-size:64px;font-weight:800;color:#fff;letter-spacing:.01em;margin:0;}
+.journey .sub{position:absolute;top:170px;left:124px;font-size:22px;color:rgba(255,255,255,.7);}
+.jwave{position:absolute;left:0;right:0;top:0;bottom:0;}
+.jwave svg{width:100%;height:100%;}
+.jpath{fill:none;stroke:rgba(255,255,255,.85);stroke-width:5;stroke-linecap:round;
+  stroke-dasharray:3400;stroke-dashoffset:3400;}
+.slide.active .jpath{animation:draw 2.4s .3s ease forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.jnode{position:absolute;transform:translate(-50%,-50%);text-align:center;opacity:0;}
+.slide.active .jnode{animation:pop .6s both cubic-bezier(.22,1,.36,1);}
+.jnode .disc{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 12px 30px rgba(0,0,0,.25);}
+.jnode .disc svg{width:38px;height:38px;stroke:var(--navy);fill:none;stroke-width:1.7;}
+.jnode.key .disc{background:var(--gold);}.jnode.key .disc svg{stroke:#fff;}
+.jnode .nl{font-size:23px;font-weight:700;color:#fff;}
+.jnode .ns{font-size:15px;color:rgba(255,255,255,.7);margin-top:2px;letter-spacing:.04em;text-transform:uppercase;}
+/* ===== margaret divider ===== */
+.divider{position:absolute;inset:0;background:linear-gradient(160deg,#0E2A5E,#173A87);display:grid;place-items:center;text-align:center;overflow:hidden;}
+.divider .glw{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,162,74,.25),transparent 55%);}
+.divider .pk{font-size:20px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lt);}
+.divider h1{font-size:128px;font-weight:300;color:#fff;margin:14px 0 6px;line-height:1;}
+.divider .ph{font-size:34px;color:rgba(255,255,255,.8);}
+.divider .pill{margin-top:26px;display:inline-block;border:1px solid rgba(201,162,74,.6);color:var(--gold-lt);font-size:16px;letter-spacing:.18em;text-transform:uppercase;padding:9px 22px;border-radius:999px;}
+/* ===== closing ===== */
+.closing{position:absolute;inset:0;background:#fff;display:grid;place-items:center;text-align:center;padding:0 240px;}
+.closing .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 10%,rgba(176,144,59,.14),transparent 55%);pointer-events:none;}
+.closing .big{font-size:120px;font-weight:300;color:var(--navy);margin:0 0 10px;}
+.closing p{font-size:30px;line-height:1.5;color:var(--ink);margin:0 0 22px;}
+.closing .em{color:var(--gold);font-weight:700;}
+.closing .lock{margin-top:30px;display:flex;align-items:center;gap:24px;justify-content:center;}
+.closing .lock .pochip{background:#fff;border:1px solid rgba(176,144,59,.4);border-radius:14px;padding:12px 18px;box-shadow:0 10px 26px rgba(16,32,70,.1);}
+.closing .lock .pochip img{height:46px;display:block;}.closing .lock .ad{height:34px;}.closing .lock .x{color:#C4CCDA;font-size:28px;}
+/* ===== Tier-1 motion ===== */
+@keyframes keypulse{0%,100%{box-shadow:0 0 0 6px rgba(176,144,59,.22);}50%{box-shadow:0 0 0 13px rgba(176,144,59,.08);}}
+@keyframes wavebob{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+@keyframes sail{to{offset-distance:100%;}}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(40,200,64,.5);}70%{box-shadow:0 0 0 7px rgba(40,200,64,0);}100%{box-shadow:0 0 0 0 rgba(40,200,64,0);}}
+/* reveal touchpoint chain — light up in sequence, phone pulses */
+.slide.active .datacard .node{animation:pop .5s both cubic-bezier(.22,1,.36,1);}
+.slide.active .datacard .node:nth-child(1){animation-delay:.15s;}
+.slide.active .datacard .node:nth-child(2){animation-delay:.30s;}
+.slide.active .datacard .node:nth-child(3){animation-delay:.45s;}
+.slide.active .datacard .node:nth-child(4){animation-delay:.60s;}
+.slide.active .datacard .node:nth-child(5){animation-delay:.75s;}
+.slide.active .datacard .node:nth-child(6){animation-delay:.90s;}
+.slide.active .datacard .node:nth-child(7){animation-delay:1.05s;}
+.slide.active .datacard .node.key .disc{animation:keypulse 2.2s 1.5s ease-in-out infinite;}
+/* cover wave drift */
+.cover .wave svg{animation:wavebob 7s ease-in-out infinite;}
+/* journey ship sailing the wave */
+.jship{position:absolute;left:0;top:0;width:50px;height:50px;z-index:3;offset-rotate:0deg;offset-distance:0%;
+  offset-path:path('M120,720 C300,560 380,560 470,650 C560,740 600,520 760,470 C900,430 940,720 1080,760 C1200,795 1240,560 1380,540 C1500,525 1540,700 1660,710 C1740,716 1780,690 1820,700');}
+.slide.active .jship{animation:sail 2.4s .35s ease forwards;}
+.jship svg{width:50px;height:50px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35));}
+/* Sarah's growing guest profile bar */
+.profilebar{position:fixed;left:930px;bottom:40px;width:800px;display:flex;align-items:center;gap:9px;z-index:6;flex-wrap:wrap;}
+.profilebar .plab{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:2px;}
+.profilebar .pp{font-size:15px;font-weight:600;color:var(--navy);background:#EEF2F8;border:1px solid var(--line);padding:6px 13px;border-radius:999px;white-space:nowrap;}
+.profilebar .pp.np{background:linear-gradient(120deg,#FBF3DD,#fff);border-color:var(--gold);color:#8a6c25;}
+.slide.active .profilebar .pp.np{animation:pop .55s .7s both cubic-bezier(.22,1,.36,1);}
+/* radial gauges (Margaret) */
+.gauge{position:relative;width:184px;height:184px;margin:0 auto 6px;}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg);}
+.gauge .trk{fill:none;stroke:#E7ECF5;stroke-width:11;}
+.gauge .val{fill:none;stroke:var(--navy);stroke-width:11;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1);}
+.gauge .gnum{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:300;color:var(--navy);}
+/* AJO offer ranking settle */
+.slide.active .offer{animation:rise .5s both cubic-bezier(.22,1,.36,1);}
+.slide.active .offer:nth-child(3){animation-delay:.15s;}
+.slide.active .offer:nth-child(2){animation-delay:.35s;}
+.slide.active .offer:nth-child(1){animation-delay:.55s;}
+.slide.active .offer.top .badge{animation:pop .5s 1.2s both cubic-bezier(.22,1,.36,1);}
+/* interactive embed cue */
+.livebadge{margin-left:18px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#2E7D4F;}
+.livebadge .dot{width:8px;height:8px;border-radius:50%;background:#28c840;animation:livep 1.8s ease-out infinite;}
+/* counter + hint */
+.counter{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;letter-spacing:.14em;color:var(--soft);z-index:30;font-weight:600;}
+.counter b{color:var(--navy);}
+.hint{position:absolute;right:30px;top:26px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);z-index:30;}
+.slide.dark-counter ~ .counter{color:rgba(255,255,255,.6);}
+.av.sarah{background:#0E2A5E url("persona-sarah.jpg") center top/cover;color:transparent;}.av.mgt{background:#0E2A5E url("persona-margaret.jpg") center top/cover;color:transparent;}.pcard .av.sarah{background:#0E2A5E url("persona-sarah.jpg") center top/cover;color:transparent;}.pcard .av.mgt{background:#0E2A5E url("persona-margaret.jpg") center top/cover;color:transparent;}</style>
+</head>
+<body>
+<div class="deck-viewport"><div class="deck-stage">
+
+  <!-- 1 COVER -->
+  <section class="slide cover active">
+    <div class="glow"></div>
+    <div class="wave fp" aria-hidden="true"><svg viewBox="0 0 1920 240" preserveAspectRatio="none">
+      <path d="M0,150 C320,90 640,210 960,150 C1280,90 1600,210 1920,150 L1920,240 L0,240 Z" fill="rgba(23,58,135,0.06)"/>
+      <path d="M0,180 C360,130 720,240 1080,185 C1440,130 1700,220 1920,180 L1920,240 L0,240 Z" fill="rgba(23,58,135,0.10)"/>
+      <path d="M0,210 C480,175 900,250 1340,212 C1640,188 1820,225 1920,210 L1920,240 L0,240 Z" fill="rgba(176,144,59,0.18)"/>
+    </svg></div>
+    <div class="eyebrow fp">UCX · One Adobe Executive Showcase</div>
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <div class="cv-lock a1"><img class="po" src="po-cruises-logo.png" alt="P&O Cruises"><span class="x">×</span><img class="ad" src="adobe-wordmark-red.svg" alt="Adobe"></div>
+      <div class="cv-rule a2"></div>
+      <h1 class="cv-title a3">Customer Journey</h1>
+      <p class="cv-sub a4">A Carnival UK Customer Story</p>
+      <p class="cv-meta a5">June 2026</p>
+    </div>
+  </section>
+
+  <!-- 2 JOURNEY OVERVIEW (animated wave) -->
+  <section class="slide journey dark-counter">
+    <div class="sea"></div>
+    <h2 class="fp">Customer Journey</h2>
+    <p class="sub fp">One guest, one connected story — from first browse to onboard spend.</p>
+    <div class="jwave"><svg viewBox="0 0 1920 1080" preserveAspectRatio="none">
+      <path class="jpath" d="M120,720 C300,560 380,560 470,650 C560,740 600,520 760,470 C900,430 940,720 1080,760 C1200,795 1240,560 1380,540 C1500,525 1540,700 1660,710 C1740,716 1780,690 1820,700"/>
+    </svg></div>
+    <div class="jship" aria-hidden="true"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="24" fill="#C9A24A"/><rect x="24" y="13" width="2" height="16" fill="#fff"/><path d="M26 14l9 14h-9z" fill="#fff"/><path d="M13 30h24l-3.5 7H16.5z" fill="#fff"/></svg></div>
+    <!-- nodes positioned at path peaks/troughs -->
+    <div class="jnode" style="left:470px;top:650px;animation-delay:.7s;"><div class="disc"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div><div class="nl">Search &amp; Browse</div><div class="ns">Discovery</div></div>
+    <div class="jnode key" style="left:760px;top:470px;animation-delay:1.1s;"><div class="disc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></div><div class="nl">Personalised Return</div><div class="ns">Consideration · +23%</div></div>
+    <div class="jnode" style="left:1080px;top:760px;animation-delay:1.5s;"><div class="disc"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.5 11H6.5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><div class="nl">Basket &amp; Recovery</div><div class="ns">Purchase · AJO</div></div>
+    <div class="jnode key" style="left:1380px;top:540px;animation-delay:1.9s;"><div class="disc"><svg viewBox="0 0 24 24"><path d="M6 3c2 0 3 4 3 6l-2 2c1 2 4 5 6 6l2-2c2 0 6 1 6 3v3c0 1-1 2-3 2C9 23 1 15 1 6 1 4 2 3 3 3z"/></svg></div><div class="nl">Phone Booking</div><div class="ns">Purchase · CJA stitch</div></div>
+    <div class="jnode" style="left:1660px;top:710px;animation-delay:2.3s;"><div class="disc"><svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 12a8 5 0 0 1 16 0z"/></svg></div><div class="nl">Onboard Extras</div><div class="ns">Post-Purchase · OBR</div></div>
+  </section>
+
+  <!-- 3 THREE PERSPECTIVES -->
+  <section class="slide tp">
+    <h2 class="fp">Three Perspectives, One Story</h2>
+    <div class="row">
+      <div class="pcard a1"><div class="av sarah"></div><div class="nm">Sarah Mitchell</div><div class="rl">The Guest</div><div class="ds">Her journey demonstrates the MVP use cases now being activated.</div><span class="tg mvp">MVP</span></div>
+      <div class="pcard a2"><div class="av emma"></div><div class="nm">Emma Lawson</div><div class="rl">The Practitioner</div><div class="ds">She sees Sarah's journey through Adobe and proves digital drives revenue.</div><span class="tg cja">CJA</span></div>
+      <div class="pcard a3"><div class="av mgt"></div><div class="nm">Margaret Holloway</div><div class="rl">The Loyal Guest</div><div class="ds">Her story opens the aperture into predictive intelligence and lifetime value.</div><span class="tg post">Post-MVP</span></div>
+    </div>
+  </section>
+
+  <!-- 4 MEET SARAH -->
+  <section class="slide">
+    <div class="pintro">
+      <div class="portrait a1" style="background:#e9edf2;"><img class="pimg" src="persona-sarah.jpg" alt="Sarah Mitchell" style="object-fit:cover;"></div>
+      <div class="pbody">
+        <div class="pk a1">Meet Sarah</div>
+        <h2 class="a1">Sarah Mitchell, 42</h2>
+        <p class="pr a2">Guildford, Surrey</p>
+        <div class="pblock a3"><div class="bl">Life situation</div><div class="bt">Marketing manager, dual-income household with James (IT project manager). Two children, aged 10 and 13.</div></div>
+        <div class="pblock a4"><div class="bl">Personal goal</div><div class="bt">Find a family cruise that feels memorable, exciting, and easy to organise.</div></div>
+        <div class="pblock a5"><div class="bl">Channel preferences</div><div class="chips"><span>Phone evenings</span><span>Desktop weekends</span><span>Instagram</span><span>Calls to book</span></div></div>
+        <div class="pblock a6"><div class="bl">Starting segments</div><div class="chips"><span>Family Holiday Researcher</span><span>Late-Night Mobile Browser</span><span>High-Value Phone Booker</span><span>Lapsed Considerer</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 MEET EMMA -->
+  <section class="slide">
+    <div class="pintro">
+      <div class="pbody">
+        <div class="pk a1">Meet Emma</div>
+        <h2 class="a1">Emma Lawson, 34</h2>
+        <p class="pr a2">Digital Marketing Manager, P&amp;O Cruises</p>
+        <div class="pblock a3"><div class="bl">Responsibility</div><div class="bt">Owns digital performance across P&amp;O Cruises: website conversion, paid media efficiency, email performance, and ancillary revenue growth.</div></div>
+        <div class="pblock a4"><div class="bl">Before AEP</div><div class="bt">Disconnected reporting: AA report suites, Salesforce email metrics, call centre spreadsheets. Couldn't prove which digital activity drove phone bookings.</div></div>
+        <div class="pblock a5"><div class="bl">After MVP</div><div class="bt">Opens CJA each morning to review recovery performance. Can see browse → basket → email → conversion in one view. Can finally show her VP that digital spend drives phone revenue.</div></div>
+      </div>
+      <div class="portrait a1"><img class="pimg" src="persona-emma.png" alt="Emma Lawson"></div>
+    </div>
+  </section>
+
+  <!-- 6 SCENE 1 — That trip starts to feel real -->
+  <section class="slide">
+    <div class="mvp-pill">MVP</div>
+    <div class="story">
+      <div class="numdisc a1">1</div>
+      <h2 class="htitle a1">That trip starts to feel real</h2>
+      <div class="profilebar"><span class="plab">Sarah's guest profile</span><span class="pp">Profile created</span><span class="pp">Med interest</span><span class="pp np">Balcony · Arvia</span></div>
+      <p class="narr a2">A Tuesday evening. Sarah searches for family cruises and lands on pocruises.com. No airport, no flights. Just Southampton — board the ship, holiday starts. She browses longer than intended.</p>
+      <p class="quote a3">"14-night Western Med on Arvia from Southampton — no flights needed."</p>
+      <p class="emma-lab a4">Emma's screen</p>
+      <div class="prodcard a4">AEP Web SDK — Sarah's browse session is captured from the first page view. Product views, time on page, and cruise interest signals flow into CJA in real time.</div>
+      <p class="takeaway a5">For the first time, every browse session builds a guest profile — even before she logs in or books.</p>
+    </div>
+    <div class="screen fp"><div class="browser">
+      <div class="bbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="u">pocruises.com/find-a-cruise</span></div>
+      <div class="po-head"><img class="lg" src="po-cruises-logo.jpeg" alt="P&O Cruises"><div class="nav"><span>Destinations</span><span>On board</span><span>Discover</span><span>My cruises</span><span>Deals</span></div></div>
+      <div class="po-banner">✓ Book with confidence — your holiday is protected from start to finish</div>
+      <div class="results">
+        <div class="rcount">941 results · Mediterranean</div>
+        <div class="rcard"><div class="ph" style="background:url(dest-med-town.jpg) center/cover"></div><div class="info"><div class="price"><div class="p">£599<span style="font-size:13px">pp</span></div><div class="s">Inside cabin, 2 guests</div></div><h4>Spain &amp; France, 7 Nights</h4><div class="meta">Ship <b>Iona</b> · Southampton → Southampton<br>Departs 30 May 2026 · Getxo, La Coruña, Vigo, Cherbourg</div><span class="cta">View itinerary</span></div></div>
+        <div class="rcard hot"><div class="ph" style="background:url(dest-cruise-ship.jpg) center/cover"></div><div class="info"><div class="price"><div class="p">£549<span style="font-size:13px">pp</span></div><div class="s">Inside cabin, 2 guests</div></div><h4>Spain &amp; France, 7 Nights</h4><div class="meta">Ship <b>Arvia</b> · Southampton → Southampton<br>Departs 31 May 2026 · Getxo, La Coruña, Vigo, Cherbourg</div><span class="cta">View itinerary</span></div></div>
+        <div class="rcard"><div class="ph" style="background:url(dest-fjords.jpg) center/cover"></div><div class="info"><div class="price"><div class="p">£1,149<span style="font-size:13px">pp</span></div><div class="s">Inside cabin, 2 guests</div></div><h4>Norwegian Fjords, 14 Nights</h4><div class="meta">Ship <b>Aurora</b> · Southampton → Southampton<br>Departs 12 Jun 2026 · Stavanger, Olden, Bergen</div><span class="cta">View itinerary</span></div></div>
+      </div>
+    </div></div>
+    <div class="persona"><div class="av sarah"></div><div class="nm">Sarah</div></div>
+    <div class="stagebar"><span class="st on">Discovery</span><span class="st">Consideration</span><span class="st">Purchase</span><span class="st">Post-Purchase</span></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 7 SCENE 2 — The cabin she keeps coming back to (Target +23%) → iframe -->
+  <section class="slide">
+    <div class="mvp-pill">MVP</div>
+    <div class="story">
+      <div class="numdisc a1">2</div>
+      <h2 class="htitle a1">The cabin she keeps coming back to</h2>
+      <div class="profilebar"><span class="plab">Sarah's guest profile</span><span class="pp">Balcony · Arvia</span><span class="pp">Returning visitor</span><span class="pp np">High intent</span></div>
+      <p class="narr a2">Sarah spends twenty-five minutes comparing Med itineraries and balcony cabins. When she returns that evening, the site remembers where she left off.</p>
+      <p class="quote a3">"Still exploring the Mediterranean? Your balcony cabin on Arvia is waiting."</p>
+      <p class="emma-lab a4">Emma's screen</p>
+      <div class="prodcard a4">Adobe Target — NTR Browse Recovery. Returning visitors see a personalised hero. +23% engagement lift vs generic homepage.</div>
+      <p class="takeaway a5">High-intent browsers see relevant content, not the homepage carousel.</p>
+    </div>
+    <div class="screen fp"><div class="browser">
+      <div class="bbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="u">pocruises.com — personalised return</span><span class="livebadge"><span class="dot"></span>Live · interactive</span></div>
+      <iframe class="mockframe" src="PO_Target_Personalisation.html" title="Personalised hero"></iframe>
+    </div></div>
+    <div class="persona"><div class="av sarah"></div><div class="nm">Sarah</div></div>
+    <div class="stagebar"><span class="st on">Discovery</span><span class="st on">Consideration</span><span class="st">Purchase</span><span class="st">Post-Purchase</span></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 8 SCENE 3 — The tab she closes (£5,240 basket, AJO) → iframe checkout -->
+  <section class="slide">
+    <div class="mvp-pill">MVP</div>
+    <div class="story">
+      <div class="numdisc a1">3</div>
+      <h2 class="htitle a1">The tab she closes</h2>
+      <div class="profilebar"><span class="plab">Sarah's guest profile</span><span class="pp">High intent</span><span class="pp">Cabin K618</span><span class="pp np">£5,240 basket</span></div>
+      <p class="narr a2">Sarah selects K618, a balcony cabin on Deck 8 for four, and reaches the payment page. Then stops.</p>
+      <p class="hero-fig a3"><span class="cu" data-to="5240" data-pre="£">£0</span></p>
+      <p class="quote a3">A £5,240 family holiday deserves a conversation with James.</p>
+      <p class="emma-lab a4">Emma's screen</p>
+      <div class="prodcard a4">AJO — Basket recovery triggers. Email 1 at 30 min, Email 2 at 24 hrs. Per-basket consent enforced.</div>
+      <p class="takeaway a5">Without the platform, this guest disappears. Adobe Analytics records £0.</p>
+    </div>
+    <div class="screen fp"><div class="browser">
+      <div class="bbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="u">pocruises.com/checkout · payment</span></div>
+      <div class="po-head"><img class="lg" src="po-cruises-logo.jpeg" alt="P&O Cruises"><div class="nav"><span>Destinations</span><span>On board</span><span>Discover</span><span>My cruises</span><span>Deals</span></div></div>
+      <div style="padding:24px 28px;">
+        <div style="font-size:13px;color:#8A94A6;margin-bottom:16px;letter-spacing:.04em;">Checkout · Step 3 of 4 — Payment</div>
+        <div style="display:flex;gap:18px;border:1px solid #E9EDF4;border-radius:12px;padding:16px;margin-bottom:18px;box-shadow:0 4px 14px rgba(16,32,70,.05);">
+          <div style="width:170px;height:108px;border-radius:8px;flex-shrink:0;background:url(dest-cruise-ship.jpg) center/cover;"></div>
+          <div><h4 style="margin:2px 0 8px;color:#15203A;font-size:21px;">Western Mediterranean · 14 Nights</h4>
+            <div style="font-size:14px;color:#5B6573;line-height:1.65;">Ship <b>Arvia</b> · Southampton → Southampton<br>Balcony cabin <b>K618</b>, Deck 8 · 2 adults, 2 children<br>Departs 31 May 2026</div></div>
+        </div>
+        <div style="border:1px solid #E9EDF4;border-radius:12px;padding:20px;">
+          <div style="display:flex;justify-content:space-between;font-size:15px;color:#5B6573;padding:6px 0;"><span>Cruise fare · 4 guests</span><span>£4,760</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:15px;color:#5B6573;padding:6px 0;"><span>Balcony cabin upgrade</span><span>£480</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:24px;color:#173A87;font-weight:700;border-top:1px solid #E9EDF4;padding-top:14px;margin-top:8px;"><span>Total</span><span>£5,240</span></div>
+          <div style="margin-top:18px;display:flex;gap:12px;"><span style="flex:1;background:#173A87;color:#fff;text-align:center;padding:13px;border-radius:8px;font-weight:600;">Pay now</span><span style="flex:1;border:1px solid #C9D2E0;color:#173A87;text-align:center;padding:13px;border-radius:8px;font-weight:600;">Save for later</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="persona"><div class="av sarah"></div><div class="nm">Sarah</div></div>
+    <div class="stagebar"><span class="st on">Discovery</span><span class="st on">Consideration</span><span class="st on">Purchase</span><span class="st">Post-Purchase</span></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 9 …and reopens (£5,329 phone, CJA stitch) -->
+  <section class="slide">
+    <div class="mvp-pill">MVP</div>
+    <div class="story">
+      <div class="numdisc a1">4</div>
+      <h2 class="htitle a1">…and reopens</h2>
+      <div class="profilebar"><span class="plab">Sarah's guest profile</span><span class="pp">£5,240 basket</span><span class="pp np">£5,329 booked · phone</span></div>
+      <p class="narr a2">Sarah forwards the email to James. They talk it through. The next evening, she calls P&amp;O and books.</p>
+      <p class="hero-fig a3"><span class="cu" data-to="5329" data-pre="£">£0</span></p>
+      <p class="quote a3">Cruise + travel insurance, booked by phone.</p>
+      <p class="emma-lab a4">Emma's screen</p>
+      <div class="prodcard a4">CJA — Phone booking stitched back via identity graph. Abandoned basket reclassified as recovered conversion.</div>
+      <p class="takeaway a5">Phone bookings are attributed to digital touchpoints. The recovery journey is proven.</p>
+    </div>
+    <div class="screen fp"><div class="datacard"><div class="gleam"></div>
+      <div class="tar">Identity stitch — before &amp; after</div>
+      <div style="display:flex;gap:30px;margin:30px 0 40px;">
+        <div style="flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:26px;">
+          <div style="font-size:16px;color:rgba(255,255,255,.6);">Adobe Analytics saw</div>
+          <div style="font-size:74px;font-weight:300;">£0</div>
+          <div style="font-size:15px;color:rgba(255,255,255,.5);">Abandoned basket</div></div>
+        <div style="align-self:center;font-size:40px;color:var(--gold-lt);">→</div>
+        <div style="flex:1;background:linear-gradient(160deg,rgba(176,144,59,.25),rgba(176,144,59,.05));border:1px solid rgba(201,162,74,.5);border-radius:14px;padding:26px;">
+          <div style="font-size:16px;color:rgba(255,255,255,.7);">CJA now attributes</div>
+          <div style="font-size:74px;font-weight:300;"><span class="cu" data-to="5329" data-pre="£" data-delay="350">£0</span></div>
+          <div style="font-size:15px;color:rgba(255,255,255,.6);">Recovered conversion · phone</div></div>
+      </div>
+      <p style="font-size:20px;line-height:1.5;color:rgba(255,255,255,.82);">Emotionally, the decision had already happened. The recovery journey gave the family enough reassurance to commit.</p>
+    </div></div>
+    <div class="foot-note">CJA | P&amp;O Cruises | Key Metrics Dashboard | Live MVP Data</div>
+    <div class="persona"><div class="av emma"></div><div class="nm">Emma</div></div>
+    <div class="stagebar"><span class="st on">Discovery</span><span class="st on">Consideration</span><span class="st on">Purchase</span><span class="st">Post-Purchase</span></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 10 SCENE 4 — Something for the kids too (£1,032 OBR) → iframe excursions -->
+  <section class="slide">
+    <div class="mvp-pill live">MVP</div>
+    <div class="story">
+      <div class="numdisc a1">5</div>
+      <h2 class="htitle a1">Something for the kids too</h2>
+      <div class="profilebar"><span class="plab">Sarah's guest profile</span><span class="pp">£5,329 cruise</span><span class="pp np">£1,032 excursions</span></div>
+      <p class="narr a2">Eight weeks later, Sarah browses shore excursions. Oliver wants the boat trip, Chloe wants Barcelona, James wants "one day without a spreadsheet." She books the Amalfi Coast tour and Barcelona.</p>
+      <p class="hero-fig a3"><span class="cu" data-to="1032" data-pre="£">£0</span></p>
+      <p class="quote a3">Ancillary revenue — booked on the web.</p>
+      <p class="emma-lab a4">Emma's screen</p>
+      <div class="prodcard a4">CJA — OBR Recovery Dashboard with live metrics and test-vs-control comparison. Real MVP data flowing today.</div>
+      <p class="takeaway a5">The recovery model scales from cruise bookings to ancillary revenue.</p>
+    </div>
+    <div class="screen fp"><div class="browser">
+      <div class="bbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="u">pocruises.com/shore-excursions</span><span class="livebadge"><span class="dot"></span>Live · interactive</span></div>
+      <iframe class="mockframe" src="PO_Shore_Excursions.html" title="Shore excursions"></iframe>
+    </div></div>
+    <div class="persona"><div class="av sarah"></div><div class="nm">Sarah</div></div>
+    <div class="stagebar"><span class="st on">Discovery</span><span class="st on">Consideration</span><span class="st on">Purchase</span><span class="st on">Post-Purchase</span></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 11 SCENE 5 — £6,361 reveal -->
+  <section class="slide">
+    <div class="mvp-pill">MVP</div>
+    <div class="story">
+      <div class="numdisc a1">6</div>
+      <h2 class="htitle a1">The booking finally tells one story</h2>
+      <p class="narr a2">The digital team saw browsing. The call centre saw a booking. The ancillary team saw excursion revenue. Nobody saw the customer. Now, for the first time, the entire relationship appears in one view.</p>
+      <p class="emma-lab a3">Emma's screen</p>
+      <div class="prodcard a3">CJA journey flow — all touchpoints connected, revenue attributed across paid social, web, email, phone, and ancillary.</div>
+      <p class="takeaway a4">Digital marketing spend is proven to drive phone revenue. The attribution gap is closed.</p>
+    </div>
+    <div class="screen fp"><div class="datacard"><div class="gleam"></div>
+      <div class="chain">
+        <div class="node"><div class="disc"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></div><div class="lb">Instagram</div></div>
+        <div class="node"><div class="disc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><div class="lb">Browse</div></div>
+        <div class="node"><div class="disc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#fff" stroke="none"/></svg></div><div class="lb">Personalise</div></div>
+        <div class="node"><div class="disc"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.5 11H6.5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><div class="lb">Basket</div></div>
+        <div class="node"><div class="disc"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 7l9 7 9-7"/></svg></div><div class="lb">Recovery</div></div>
+        <div class="node key"><div class="disc"><svg viewBox="0 0 24 24"><path d="M6 3c2 0 3 4 3 6l-2 2c1 2 4 5 6 6l2-2c2 0 6 1 6 3v3c0 1-1 2-3 2C9 23 1 15 1 6 1 4 2 3 3 3z" fill="#fff" stroke="none"/></svg></div><div class="lb">Phone</div></div>
+        <div class="node"><div class="disc"><svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 12a8 5 0 0 1 16 0z"/></svg></div><div class="lb">Excursions</div></div>
+      </div>
+      <div class="pp"><div class="tar">Total attributed revenue</div><p class="big"><span class="cu" data-to="6361" data-pre="£" data-delay="1250">£0</span></p>
+        <div class="subrev"><div><div class="k">Cruise (phone)</div><div class="v"><span class="cu" data-to="5329" data-pre="£" data-delay="1550">£0</span></div></div><div><div class="k">Excursions (web)</div><div class="v"><span class="cu" data-to="1032" data-pre="£" data-delay="1550">£0</span></div></div></div>
+        <p class="prev">Previously visible: £0 (abandoned basket)</p></div>
+    </div></div>
+    <div class="persona"><div class="av emma"></div><div class="nm">Emma</div></div>
+    <div class="stagebar"><span class="st on">Discovery</span><span class="st on">Consideration</span><span class="st on">Purchase</span><span class="st on">Post-Purchase</span></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 12 MARGARET DIVIDER -->
+  <section class="slide divider dark-counter">
+    <div class="glw"></div>
+    <div><div class="pk">The Future State</div><h1>Margaret Holloway</h1><p class="ph">The Loyal Guest</p><div><span class="pill">Post-MVP</span></div></div>
+  </section>
+
+  <!-- 13 SCENE 6 — The guest who's already decided (predictive) -->
+  <section class="slide">
+    <div class="mvp-pill post">Post-MVP</div>
+    <div class="story">
+      <div class="numdisc a1" style="background:linear-gradient(150deg,#2E5BB0,#173A87);">7</div>
+      <h2 class="htitle a1">The guest who's already decided</h2>
+      <p class="narr a2">Margaret has sailed eight times. When she starts looking, she's already decided. She browses Norway Fjords on Iona and spends twelve minutes on the Ligurian Suite page.</p>
+      <p class="takeaway a4">High-value guests are recognised immediately — with predictive scores guiding what to offer and when.</p>
+    </div>
+    <div class="screen fp"><div class="panel">
+      <h3>The platform already knows</h3>
+      <div class="knows">
+        <div class="row"><span class="k">Loyalty tier</span><span class="v">Mediterranean — 1,200 pts</span></div>
+        <div class="row"><span class="k">History</span><span class="v">8 cruises, always balcony</span></div>
+        <div class="row"><span class="k">Avg booking</span><span class="v">£3,800</span></div>
+        <div class="row"><span class="k">Pattern</span><span class="v">Books 9–12 months ahead</span></div>
+      </div>
+      <div class="scores">
+        <div class="score"><div class="gauge"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" data-pct="78"/></svg><div class="gnum"><span class="cu" data-to="78" data-suf="%" data-delay="200">0%</span></div></div><div class="lab">Suite upgrade propensity</div></div>
+        <div class="score"><div class="gauge"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" data-pct="91"/></svg><div class="gnum"><span class="cu" data-to="91" data-suf="%" data-delay="200">0%</span></div></div><div class="lab">Next-booking propensity</div></div>
+      </div>
+    </div></div>
+    <div class="persona"><div class="av mgt"></div><div class="nm">Margaret</div></div>
+    <div class="stagebar"><span class="st on">Discovery</span><span class="st on">Consideration</span><span class="st">Purchase</span><span class="st">Post-Purchase</span></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 14 SCENE 7 — The offer she didn't have to search for (AJO Decisioning) -->
+  <section class="slide">
+    <div class="mvp-pill post">Post-MVP</div>
+    <div class="story">
+      <div class="numdisc a1" style="background:linear-gradient(150deg,#2E5BB0,#173A87);">8</div>
+      <h2 class="htitle a1">The offer she didn't have to search for</h2>
+      <p class="narr a2">AJO Decisioning evaluated Margaret's profile against every eligible offer and ranked the suite upgrade with her loyalty discount above a generic early-bird deal.</p>
+      <p class="emma-lab a4">Emma's screen</p>
+      <div class="prodcard a4">AJO Decisioning — offer ranking based on eligibility, propensity scores, and AI selection. The right offer for the right guest.</div>
+      <p class="takeaway a5">Every interaction is informed by real-time intelligence — not batch campaigns.</p>
+    </div>
+    <div class="screen fp"><div class="browser">
+      <div class="bbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="u">pocruises.com — personalised offer</span><span class="livebadge"><span class="dot"></span>Live · interactive</span></div>
+      <iframe class="mockframe" src="PO_Loyalty_Checkout.html" title="Personalised suite offer for Margaret"></iframe>
+    </div></div>
+    <div class="persona"><div class="av mgt"></div><div class="nm">Margaret</div></div>
+    <div class="stagebar"><span class="st on">Discovery</span><span class="st on">Consideration</span><span class="st on">Purchase</span><span class="st">Post-Purchase</span></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 15 SCENE 8 — Emma's new toolkit (agents) → iframe AEP AI Assistant -->
+  <section class="slide">
+    <div class="mvp-pill post">Post-MVP</div>
+    <div class="story">
+      <div class="numdisc a1" style="background:linear-gradient(150deg,#2E5BB0,#173A87);">9</div>
+      <h2 class="htitle a1">Emma's new toolkit</h2>
+      <p class="narr a2">The agents don't replace Emma. They give her back the hours she used to spend building reports, segments, and journeys manually.</p>
+      <div class="agents a3">
+        <div class="agent"><div class="an">Data Insights Agent</div><div class="aq">"Show me Med Tier members who browsed suites this quarter" → <b>instant visualisation</b></div></div>
+        <div class="agent"><div class="an">Audience Agent</div><div class="aq">"Build a segment of loyalty members who browsed suites but haven't booked" → <b>built in seconds</b></div></div>
+        <div class="agent"><div class="an">Journey Agent</div><div class="aq">"Create a journey: personalise web on return, email after 48 hrs, suppress on booking" → <b>canvas generated</b></div></div>
+      </div>
+      <p class="takeaway a5">Emma reviews. Adjusts. Approves. The platform no longer waits for instructions — her team scales without scaling headcount.</p>
+    </div>
+    <div class="screen fp"><div class="browser">
+      <div class="bbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="u">Adobe Experience Platform — AI Assistant</span><span class="livebadge"><span class="dot"></span>Live · interactive</span></div>
+      <iframe class="mockframe" src="AEP_AI_Assistant.html" title="AEP AI Assistant"></iframe>
+    </div></div>
+    <div class="persona"><div class="av emma"></div><div class="nm">Emma</div></div>
+    <div class="stagebar"><span class="st on">Discovery</span><span class="st on">Consideration</span><span class="st on">Purchase</span><span class="st on">Post-Purchase</span></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 16 SCENE 9 — The full picture (exec dashboard) -->
+  <section class="slide">
+    <div class="mvp-pill post">Post-MVP</div>
+    <div class="story" style="width:660px;">
+      <div class="numdisc a1" style="background:linear-gradient(150deg,#2E5BB0,#173A87);">10</div>
+      <h2 class="htitle a1">The full picture</h2>
+      <p class="narr a2">Fleet-level dashboards now show recovery, loyalty, and predictive intelligence in one view — the same platform investment that powers the MVP, now driving intelligent guest management at scale.</p>
+      <p class="emma-lab a3">Emma's screen</p>
+      <div class="prodcard a3">CJA Executive Summary — recovery, loyalty, and predictive intelligence in one view. Experimentation Agent tests and optimises continuously.</div>
+      <p class="takeaway a4">The same platform investment that powers the MVP now drives intelligent guest management at scale.</p>
+    </div>
+    <div class="screen fp" style="top:96px;height:888px;"><div class="kpigrid">
+      <div class="kpi"><div class="v"><span class="cu" data-to="6361" data-pre="£">£0</span></div><div class="l">Phone bookings influenced by digital</div></div>
+      <div class="kpi"><div class="v"><span class="cu" data-to="23" data-pre="+" data-suf="%">+0%</span></div><div class="l">Revenue recovered through orchestration</div></div>
+      <div class="kpi dark"><div class="v"><span class="cu" data-to="91" data-suf="%">0%</span></div><div class="l">Loyalty performance across tiers · next-booking propensity</div></div>
+      <div class="kpi"><div class="v"><span class="cu" data-to="78" data-suf="%">0%</span></div><div class="l">Upgrade &amp; churn propensity scoring</div></div>
+    </div></div>
+    <div class="foot-note">CJA | P&amp;O Cruises | Executive Summary Dashboard | Live</div>
+    <div class="persona"><div class="av emma"></div><div class="nm">Emma</div></div>
+    <div class="adobe-foot"><img src="adobe-wordmark-red.svg" alt="Adobe"></div>
+  </section>
+
+  <!-- 17 CLOSING -->
+  <section class="slide closing">
+    <div class="glow"></div>
+    <div>
+      <p class="big a1"><span class="cu" data-to="6361" data-pre="£">£0</span></p>
+      <p class="a2">A guest journey that previously looked like an abandoned basket and <b>£0 revenue</b> is now visible as a connected <span class="em">£6,361 relationship</span> — spanning paid media, personalised web, recovery journeys, phone booking, loyalty intelligence, and ancillary revenue.</p>
+      <p class="a3" style="font-size:26px;color:var(--grey);">And for guests like Margaret, the platform doesn't just see what happened. It predicts what will happen next — and acts before the moment passes.</p>
+      <div class="lock a4"><img src="po-cruises-logo.png" alt="P&O Cruises" style="height:62px;display:block;"><span class="x">×</span><img class="ad" src="adobe-wordmark-red.svg" alt="Adobe"></div>
+    </div>
+  </section>
+
+  <div class="counter"><b id="cur">01</b> / 17</div>
+  <div class="hint">← → to navigate</div>
+
+</div></div>
+<script>
+function scaleStage(){const s=document.querySelector('.deck-stage');const k=Math.min(innerWidth/1920,innerHeight/1080);
+  s.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;}
+addEventListener('resize',scaleStage);scaleStage();
+const sl=[...document.querySelectorAll('.slide')],cur=document.getElementById('cur');let i=0;
+const fmt=n=>n.toLocaleString('en-GB');
+const GC=326.7; // gauge circumference 2*pi*52
+function resetCu(el){el.textContent=(el.dataset.pre||'')+'0'+(el.dataset.suf||'');}
+function countUp(el){
+  const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'',delay=+(el.dataset.delay||0),dur=1100;
+  resetCu(el);
+  setTimeout(()=>{let t0=null;(function step(ts){if(!t0)t0=ts;const p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=pre+fmt(Math.round(to*e))+suf;if(p<1)requestAnimationFrame(step);})(performance.now());
+    requestAnimationFrame(function r(ts){});},delay);
+}
+function resetSlide(s){s.querySelectorAll('.cu').forEach(resetCu);s.querySelectorAll('.gauge .val').forEach(c=>c.style.strokeDashoffset=GC);}
+function animateActive(s){
+  s.querySelectorAll('.cu').forEach(el=>countUp(el));
+  s.querySelectorAll('.gauge .val').forEach(c=>{const pct=+c.dataset.pct;c.style.strokeDashoffset=GC;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=GC*(1-pct/100);}));});
+}
+function show(n){i=(n+sl.length)%sl.length;sl.forEach((s,x)=>{const on=x===i;s.classList.toggle('active',on);if(!on)resetSlide(s);});
+  cur.textContent=String(i+1).padStart(2,'0');const a=sl[i];
+  const dark=a.classList.contains('journey')||a.classList.contains('divider');
+  document.querySelector('.counter').style.color=dark?'rgba(255,255,255,.6)':'';cur.style.color=dark?'#fff':'';
+  resetSlide(a);animateActive(a);}
+sl.forEach((s,x)=>{if(x!==0)resetSlide(s);});animateActive(sl[0]);
+addEventListener('keydown',e=>{if([' ','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();show(i+1);}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1);}});
+document.querySelector('.deck-viewport').addEventListener('click',e=>{if(e.target.closest('iframe'))return;show(i+1);});
+</script>
+</body>
+</html>

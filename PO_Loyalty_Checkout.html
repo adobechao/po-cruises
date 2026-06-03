@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P&O Cruises - Loyalty Checkout</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #F5F0E8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+  /* Nav */
+  .nav { background: #fff; padding: 12px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e0e0e0; }
+  .nav .logo { display: flex; align-items: center; gap: 8px; }
+  .nav .logo .star { color: #C9963B; font-size: 20px; }
+  .nav .logo span { color: #00224F; font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: #00224F; text-decoration: none; font-size: 13px; font-weight: 500; }
+  .nav-links a:hover { text-decoration: underline; }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-right .btn { background: #00224F; color: #fff; padding: 8px 20px; border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .nav-right .signin { color: #00224F; font-size: 13px; text-decoration: none; }
+
+  /* Loyalty banner */
+  .loyalty-banner { background: linear-gradient(135deg, #C9963B 0%, #B8842A 100%); padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .loyalty-banner .left { display: flex; align-items: center; gap: 12px; color: #fff; }
+  .loyalty-banner .star-icon { font-size: 20px; }
+  .loyalty-banner .tier-text { font-size: 14px; font-weight: 600; }
+  .loyalty-banner .tier-sub { font-size: 12px; opacity: 0.9; }
+  .loyalty-banner .points { background: rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 16px; color: #fff; font-size: 12px; font-weight: 600; }
+
+  /* Booking header */
+  .booking-header { background: #fff; padding: 16px 40px; border-bottom: 1px solid #e0e0e0; }
+  .booking-header .back { color: #00224F; font-size: 18px; text-decoration: none; margin-right: 16px; }
+  .booking-header .cruise-title { color: #00224F; font-size: 16px; font-weight: 600; }
+  .booking-header .cruise-sub { color: #888; font-size: 13px; margin-top: 2px; }
+  .booking-header .phone { float: right; color: #00224F; font-size: 13px; }
+
+  /* Progress bar */
+  .progress-bar { background: #fff; padding: 16px 40px 20px; display: flex; gap: 0; position: relative; }
+  .progress-bar::before { content: ''; position: absolute; top: 26px; left: 40px; right: 40px; height: 3px; background: #e0e0e0; z-index: 0; }
+  .progress-step { flex: 1; text-align: center; position: relative; z-index: 1; }
+  .progress-step .dot { width: 12px; height: 12px; border-radius: 50%; background: #e0e0e0; display: inline-block; margin-bottom: 6px; }
+  .progress-step.active .dot { background: #00224F; width: 14px; height: 14px; }
+  .progress-step.done .dot { background: #00224F; }
+  .progress-step .label { font-size: 11px; color: #888; }
+  .progress-step.active .label { color: #00224F; font-weight: 600; }
+  .progress-fill { position: absolute; top: 26px; left: 40px; width: 15%; height: 3px; background: #00224F; z-index: 0; }
+
+  /* Content */
+  .content { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+  .content h1 { color: #00224F; font-size: 28px; font-weight: 400; text-align: center; margin-bottom: 8px; font-family: Georgia, serif; }
+  .content .subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 30px; }
+
+  /* Personalised welcome */
+  .welcome-card { background: linear-gradient(135deg, #00224F, #1a3764); border-radius: 12px; padding: 28px 32px; margin-bottom: 28px; color: #fff; position: relative; overflow: hidden; }
+  .welcome-card::after { content: '✦'; position: absolute; top: -20px; right: 20px; font-size: 120px; color: rgba(201,150,59,0.1); }
+  .welcome-card .badge { background: #C9963B; color: #fff; display: inline-block; padding: 4px 14px; border-radius: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 14px; }
+  .welcome-card h2 { font-size: 22px; font-weight: 400; font-family: Georgia, serif; margin-bottom: 6px; }
+  .welcome-card .cruise-detail { font-size: 14px; opacity: 0.8; margin-bottom: 16px; }
+  .welcome-card .suite-highlight { display: flex; align-items: baseline; gap: 12px; }
+  .welcome-card .suite-name { font-size: 24px; font-weight: 600; }
+  .welcome-card .suite-price { font-size: 14px; color: #C9963B; }
+
+  /* Cabin type selector */
+  .type-selector { display: flex; gap: 0; margin-bottom: 28px; background: #fff; border-radius: 30px; padding: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .type-option { flex: 1; text-align: center; padding: 10px 8px; border-radius: 26px; cursor: pointer; transition: all 0.2s; }
+  .type-option .name { font-size: 13px; color: #666; font-weight: 500; }
+  .type-option .price { font-size: 11px; color: #999; margin-top: 2px; }
+  .type-option.active { background: #00224F; }
+  .type-option.active .name { color: #fff; }
+  .type-option.active .price { color: rgba(255,255,255,0.8); }
+
+  /* Cabin cards */
+  .cabin-card { background: #fff; border-radius: 10px; padding: 24px; margin-bottom: 16px; display: flex; gap: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); position: relative; }
+  .cabin-card.recommended { border: 2px solid #C9963B; }
+  .cabin-card.recommended::before { content: 'RECOMMENDED FOR YOU'; position: absolute; top: -11px; left: 24px; background: #C9963B; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 12px; border-radius: 8px; letter-spacing: 0.5px; }
+  .cabin-img { width: 200px; height: 140px; background: linear-gradient(135deg, #c4d4e0, #8ba5bd); border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; }
+  .cabin-info { flex: 1; }
+  .cabin-info h3 { color: #00224F; font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .cabin-info .sqft { color: #888; font-size: 12px; margin-bottom: 10px; }
+  .cabin-info .desc { color: #666; font-size: 13px; line-height: 1.6; }
+  .cabin-pricing { text-align: right; min-width: 160px; display: flex; flex-direction: column; justify-content: center; }
+  .cabin-pricing .from { color: #888; font-size: 12px; }
+  .cabin-pricing .amount { color: #00224F; font-size: 24px; font-weight: 700; }
+  .cabin-pricing .per { color: #888; font-size: 12px; }
+  .cabin-pricing .discount { display: inline-block; background: #FFF5E6; color: #C9963B; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; margin-top: 6px; }
+  .cabin-pricing .original { color: #ccc; font-size: 13px; text-decoration: line-through; }
+  .cabin-pricing .btn { display: inline-block; background: #00224F; color: #fff; padding: 10px 24px; border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; margin-top: 10px; text-align: center; }
+  .cabin-pricing .your-usual { color: #888; font-size: 11px; font-style: italic; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="logo"><span class="star">✦</span><span>P&O CRUISES</span></div>
+    <div class="nav-links">
+      <a href="#">Destinations</a>
+      <a href="#">On board</a>
+      <a href="#">Discover cruising</a>
+      <a href="#">Help</a>
+      <a href="#">My cruises</a>
+      <a href="#">Deals</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="btn">Find a cruise</a>
+      <a href="#" class="signin">Margaret ▾</a>
+    </div>
+  </div>
+
+  <div class="loyalty-banner">
+    <div class="left">
+      <span class="star-icon">★</span>
+      <div>
+        <div class="tier-text">Peninsular Club — Mediterranean Tier</div>
+        <div class="tier-sub">8.5% Select Price discount applied automatically at checkout</div>
+      </div>
+    </div>
+    <div class="points">1,200 points</div>
+  </div>
+
+  <div class="booking-header">
+    <span class="phone">0344 338 8009</span>
+    <span class="back">←</span>
+    <span class="cruise-title">Norwegian Fjords, 14 Nights</span>
+    <div class="cruise-sub">15 Jun 2027 – 29 Jun 2027 &nbsp;|&nbsp; 1 Cabin &nbsp;|&nbsp; 2 Guest(s)</div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill"></div>
+    <div class="progress-step active"><div class="dot"></div><div class="label">Select a<br>holiday</div></div>
+    <div class="progress-step"><div class="dot"></div><div class="label">Your<br>cabin(s)</div></div>
+    <div class="progress-step"><div class="dot"></div><div class="label">Choose<br>fare</div></div>
+    <div class="progress-step"><div class="dot"></div><div class="label">Choose cabin<br>location</div></div>
+    <div class="progress-step"><div class="dot"></div><div class="label">Summary</div></div>
+    <div class="progress-step"><div class="dot"></div><div class="label">Your<br>details</div></div>
+    <div class="progress-step"><div class="dot"></div><div class="label">Payment</div></div>
+    <div class="progress-step"><div class="dot"></div><div class="label">Confirm</div></div>
+  </div>
+
+  <div class="content">
+    <div class="welcome-card">
+      <div class="badge">★ EARLY ACCESS — MEDITERRANEAN TIER</div>
+      <h2>Welcome back, Margaret</h2>
+      <div class="cruise-detail">Norwegian Fjords on Iona — 14 Nights — Summer 2027</div>
+      <div class="suite-highlight">
+        <span class="suite-name">Ligurian Suite</span>
+        <span class="suite-price">from £4,299pp with your 8.5% member discount</span>
+      </div>
+    </div>
+
+    <h1>Choose your cabin type</h1>
+    <p class="subtitle">How would you like to travel? We have a wide range of cabin options to suit your needs</p>
+
+    <div class="type-selector">
+      <div class="type-option"><div class="name">Inside</div><div class="price">From £1,599</div></div>
+      <div class="type-option"><div class="name">Sea view</div><div class="price">From £1,999</div></div>
+      <div class="type-option"><div class="name">Balcony</div><div class="price">From £2,199</div></div>
+      <div class="type-option active"><div class="name">Suite</div><div class="price">From £4,299</div></div>
+    </div>
+
+    <div class="cabin-card">
+      <div class="cabin-img" style="background:url(cabin-balcony.jpg) center/cover;"></div>
+      <div class="cabin-info">
+        <h3>Balcony Standard</h3>
+        <div class="sqft">Approximately 107–300 sq. ft.</div>
+        <div class="desc">Your own private balcony — the ideal place for your morning cuppa or a quiet moment. There's a choice of balcony furniture, as well as your own table, chairs, sofa and TV inside.</div>
+      </div>
+      <div class="cabin-pricing">
+        <div class="your-usual">Your usual cabin type</div>
+        <div class="from">From</div>
+        <div class="amount">£2,199</div>
+        <div class="per">per person</div>
+        <a href="#" class="btn">View fares</a>
+      </div>
+    </div>
+
+    <div class="cabin-card recommended">
+      <div class="cabin-img" style="background:url(stock-suite.jpg) center/cover;"></div>
+      <div class="cabin-info">
+        <h3>Ligurian Suite</h3>
+        <div class="sqft">Approximately 410–480 sq. ft. — includes separate living area</div>
+        <div class="desc">Experience the finest way to travel at sea. Your Ligurian Suite offers a separate living and sleeping area, premium furnishings, priority boarding, and exclusive access to The Epicurean restaurant.</div>
+      </div>
+      <div class="cabin-pricing">
+        <div class="from">From</div>
+        <div class="original">£4,696pp</div>
+        <div class="amount">£4,299</div>
+        <div class="per">per person</div>
+        <div class="discount">★ 8.5% MEMBER DISCOUNT</div>
+        <a href="#" class="btn" style="background:#C9963B;">View fares</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

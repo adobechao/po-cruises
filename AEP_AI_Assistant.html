@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEP AI Assistant</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a2e; font-family: 'Adobe Clean', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .aep-container { display: flex; height: 100vh; }
+
+  /* Sidebar */
+  .sidebar { width: 240px; background: #252536; border-right: 1px solid #363650; padding: 0; flex-shrink: 0; }
+  .sidebar-header { padding: 16px 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #363650; }
+  .sidebar-header .adobe-logo { width: 28px; height: 28px; background: #EB1000; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 14px; }
+  .sidebar-header .title { color: #e0e0e0; font-size: 14px; font-weight: 600; }
+  .sidebar-nav { padding: 12px 0; }
+  .nav-section { padding: 8px 20px 4px; font-size: 10px; color: #888; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px; color: #bbb; font-size: 13px; cursor: pointer; border-left: 3px solid transparent; }
+  .nav-item:hover { background: #2e2e45; color: #e0e0e0; }
+  .nav-item.active { background: #2e2e45; color: #fff; border-left-color: #1473E6; }
+  .nav-item .icon { width: 16px; text-align: center; font-size: 12px; }
+
+  /* Main content */
+  .main { flex: 1; display: flex; flex-direction: column; }
+  .top-bar { height: 48px; background: #252536; border-bottom: 1px solid #363650; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+  .top-bar .search { background: #1a1a2e; border: 1px solid #363650; border-radius: 20px; padding: 6px 16px; color: #888; font-size: 12px; width: 280px; }
+  .top-bar .right { display: flex; align-items: center; gap: 12px; color: #bbb; font-size: 12px; }
+  .top-bar .env-badge { background: #1473E6; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .top-bar .org { color: #999; font-size: 12px; }
+
+  .content-area { flex: 1; display: flex; }
+
+  /* Profile panel */
+  .profile-panel { flex: 1; padding: 24px; overflow-y: auto; background: #1e1e32; }
+  .page-title { color: #e0e0e0; font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .page-tabs { display: flex; gap: 24px; margin: 16px 0; border-bottom: 1px solid #363650; padding-bottom: 12px; }
+  .page-tabs span { color: #888; font-size: 13px; cursor: pointer; padding-bottom: 12px; }
+  .page-tabs span.active { color: #1473E6; border-bottom: 2px solid #1473E6; }
+
+  .profile-header { background: #252536; border-radius: 8px; padding: 20px; margin-bottom: 16px; display: flex; gap: 20px; align-items: flex-start; }
+  .profile-avatar { width: 64px; height: 64px; border-radius: 50%; background: #363650; display: flex; align-items: center; justify-content: center; color: #888; font-size: 24px; flex-shrink: 0; }
+  .profile-info h3 { color: #e0e0e0; font-size: 16px; font-weight: 600; }
+  .profile-info .sub { color: #888; font-size: 12px; margin-top: 4px; }
+  .profile-badges { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .profile-badges .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-loyalty { background: rgba(201,150,59,0.2); color: #C9963B; }
+  .badge-segment { background: rgba(20,115,230,0.2); color: #1473E6; }
+
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .stat-card { background: #252536; border-radius: 8px; padding: 16px; }
+  .stat-card .label { color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .stat-card .value { color: #e0e0e0; font-size: 22px; font-weight: 700; }
+  .stat-card .value.highlight { color: #C9963B; }
+  .stat-card .sub { color: #666; font-size: 11px; margin-top: 4px; }
+
+  .attributes-section { margin-top: 16px; }
+  .attributes-section h4 { color: #bbb; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+  .attr-row { display: flex; justify-content: space-between; padding: 8px 16px; background: #252536; margin-bottom: 2px; border-radius: 4px; }
+  .attr-row:nth-child(even) { background: #2a2a40; }
+  .attr-row .key { color: #888; font-size: 12px; }
+  .attr-row .val { color: #e0e0e0; font-size: 12px; font-weight: 500; }
+
+  /* AI Assistant panel */
+  .ai-panel { width: 380px; background: #f5f5f5; border-left: 1px solid #ddd; display: flex; flex-direction: column; }
+  .ai-header { padding: 16px 20px; background: #fff; border-bottom: 1px solid #e0e0e0; display: flex; align-items: center; justify-content: space-between; }
+  .ai-header h3 { font-size: 15px; color: #333; font-weight: 600; }
+  .ai-header .icons { display: flex; gap: 12px; color: #888; font-size: 14px; }
+  .ai-body { flex: 1; overflow-y: auto; padding: 16px; }
+  .ai-message { margin-bottom: 16px; }
+  .ai-message.user { text-align: right; }
+  .ai-message.user .bubble { display: inline-block; background: #E3E8ED; border-radius: 12px 12px 4px 12px; padding: 10px 14px; max-width: 85%; text-align: left; }
+  .ai-message.assistant .bubble { display: inline-block; background: #fff; border-radius: 12px 12px 12px 4px; padding: 12px 14px; max-width: 90%; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .ai-message .bubble p { font-size: 13px; color: #333; line-height: 1.6; }
+  .ai-message .bubble .chart { margin: 12px 0 8px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .bar-row .bar-label { width: 100px; font-size: 11px; color: #666; text-align: right; }
+  .bar-row .bar { height: 18px; border-radius: 3px; background: #1473E6; }
+  .bar-row .bar-val { font-size: 11px; color: #888; }
+  .insight-box { background: #F0F7FF; border-left: 3px solid #1473E6; padding: 8px 12px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+  .insight-box p { font-size: 12px; color: #1473E6; font-weight: 500; }
+  .segment-created { background: #F0FFF4; border: 1px solid #68D391; border-radius: 8px; padding: 10px 14px; margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+  .segment-created .check { color: #38A169; font-size: 16px; }
+  .segment-created p { font-size: 12px; color: #333; }
+  .segment-created .count { color: #38A169; font-weight: 700; }
+  .suggestions { margin-top: 12px; }
+  .suggestions p { font-size: 11px; color: #888; margin-bottom: 8px; }
+  .suggestion-chip { display: inline-block; background: #fff; border: 1px solid #ddd; border-radius: 16px; padding: 6px 14px; font-size: 12px; color: #555; margin: 0 4px 6px 0; cursor: pointer; }
+  .suggestion-chip:hover { border-color: #1473E6; color: #1473E6; }
+  .ai-input { padding: 12px 16px; background: #fff; border-top: 1px solid #e0e0e0; }
+  .ai-input-box { border: 2px solid #1473E6; border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
+  .ai-input-box input { border: none; outline: none; font-size: 13px; color: #333; flex: 1; background: transparent; }
+  .ai-input-box input::placeholder { color: #bbb; font-style: italic; }
+  .ai-input-box .send { color: #1473E6; cursor: pointer; font-size: 16px; }
+  .ai-disclaimer { font-size: 10px; color: #bbb; padding: 6px 0 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="aep-container">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="adobe-logo">A</div>
+      <div class="title">Adobe Experience Platform</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item"><span class="icon">⌂</span> Home</div>
+      <div class="nav-item"><span class="icon">⚡</span> Workflows</div>
+      <div class="nav-item"><span class="icon">📊</span> Dashboards</div>
+      <div class="nav-section">Connections</div>
+      <div class="nav-item"><span class="icon">◎</span> Sources</div>
+      <div class="nav-item"><span class="icon">→</span> Destinations</div>
+      <div class="nav-section">Customer</div>
+      <div class="nav-item active"><span class="icon">👤</span> Profiles</div>
+      <div class="nav-item"><span class="icon">👥</span> Audiences</div>
+      <div class="nav-item"><span class="icon">🔗</span> Identities</div>
+      <div class="nav-section">Data Science</div>
+      <div class="nav-item"><span class="icon">🤖</span> Models</div>
+      <div class="nav-item"><span class="icon">⚙</span> Services</div>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="top-bar">
+      <div class="search">🔍 Search Experience Cloud (⌘+/)</div>
+      <div class="right">
+        <span class="org">Carnival UK (Prod)</span>
+        <span class="env-badge">Prod</span>
+      </div>
+    </div>
+    <div class="content-area">
+      <!-- Profile viewer -->
+      <div class="profile-panel">
+        <div class="page-title">Profile: Margaret Holloway</div>
+        <div class="page-tabs">
+          <span class="active">Detail</span>
+          <span>Events</span>
+          <span>Audience membership</span>
+          <span>Attributes</span>
+        </div>
+        <div class="profile-header">
+          <div class="profile-avatar">MH</div>
+          <div class="profile-info">
+            <h3>Margaret Holloway</h3>
+            <div class="sub">URN: CUK-0847291 &nbsp;|&nbsp; CIAMID: po-mh-847291 &nbsp;|&nbsp; Email: m.holloway@email.co.uk</div>
+            <div class="profile-badges">
+              <span class="badge badge-loyalty">★ Mediterranean Tier</span>
+              <span class="badge badge-segment">High-Value Repeat Booker</span>
+              <span class="badge badge-segment">Suite Considerer</span>
+            </div>
+          </div>
+        </div>
+        <div class="cards-grid">
+          <div class="stat-card">
+            <div class="label">Peninsular Club Points</div>
+            <div class="value highlight">1,200</div>
+            <div class="sub">Mediterranean Tier • 8.5% discount</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Cruise History</div>
+            <div class="value">8</div>
+            <div class="sub">Sailings over 6 years</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Suite Upgrade Propensity</div>
+            <div class="value highlight">78%</div>
+            <div class="sub">Based on browse + loyalty signals</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Next-Booking Propensity</div>
+            <div class="value highlight">91%</div>
+            <div class="sub">Within 60-day window</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Average Booking Value</div>
+            <div class="value">£3,800</div>
+            <div class="sub">Always balcony, never suite</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Booking Pattern</div>
+            <div class="value" style="font-size:16px;">9–12 months ahead</div>
+            <div class="sub">Pre-books excursions, drinks, spa</div>
+          </div>
+        </div>
+        <div class="attributes-section">
+          <h4>Real-Time Browse Signals</h4>
+          <div class="attr-row"><span class="key">Last browse</span><span class="val">Norway Fjords, Iona, Summer 2027</span></div>
+          <div class="attr-row"><span class="key">Page dwell time</span><span class="val">12 min on Ligurian Suite page</span></div>
+          <div class="attr-row"><span class="key">Cabin type viewed</span><span class="val">Suite (first time)</span></div>
+          <div class="attr-row"><span class="key">Historical cabin type</span><span class="val">Balcony Standard (all 8 bookings)</span></div>
+          <div class="attr-row"><span class="key">Last booking</span><span class="val">K512, Mediterranean, Mar 2026</span></div>
+        </div>
+      </div>
+
+      <!-- AI Assistant -->
+      <div class="ai-panel">
+        <div class="ai-header">
+          <h3>AI Assistant</h3>
+          <div class="icons">⚙ ℹ ···</div>
+        </div>
+        <div class="ai-body">
+          <div class="ai-message user">
+            <div class="bubble"><p>Show me Mediterranean Tier members who browsed suite pages for the first time this quarter</p></div>
+          </div>
+          <div class="ai-message assistant">
+            <div class="bubble">
+              <p>I found <strong>847 Mediterranean Tier members</strong> who viewed suite cabin pages for the first time between March–May 2026. Here's the breakdown by loyalty tier:</p>
+              <div class="chart">
+                <div class="bar-row"><span class="bar-label">Mediterranean</span><div class="bar" style="width:180px;background:#0D8F6F;"></div><span class="bar-val">847</span></div>
+                <div class="bar-row"><span class="bar-label">Caribbean</span><div class="bar" style="width:110px;background:#1473E6;"></div><span class="bar-val">523</span></div>
+                <div class="bar-row"><span class="bar-label">Atlantic</span><div class="bar" style="width:65px;background:#5AA9E6;"></div><span class="bar-val">298</span></div>
+                <div class="bar-row"><span class="bar-label">Pacific</span><div class="bar" style="width:35px;background:#A0D1E5;"></div><span class="bar-val">156</span></div>
+              </div>
+              <div class="insight-box"><p>💡 This cohort converts at 3× the rate of unprompted guests when shown suite-specific offers.</p></div>
+              <p>⊕ Show sources</p>
+            </div>
+          </div>
+          <div class="ai-message user">
+            <div class="bubble"><p>Build a segment of these members who haven't booked yet</p></div>
+          </div>
+          <div class="ai-message assistant">
+            <div class="bubble">
+              <div class="segment-created">
+                <span class="check">✓</span>
+                <p>Segment created: <strong>"Suite Considerers — Unbooked"</strong> &nbsp;|&nbsp; <span class="count">312 profiles</span></p>
+              </div>
+              <p style="margin-top:10px;">The segment includes Mediterranean Tier members who viewed suite pages this quarter but have no active booking. Ready to activate to Journey Optimizer or paid media destinations.</p>
+            </div>
+          </div>
+          <div class="suggestions">
+            <p>Related suggestions</p>
+            <span class="suggestion-chip">✦ Create a journey for this segment</span>
+            <span class="suggestion-chip">✦ What's their average booking value?</span>
+            <span class="suggestion-chip">✦ Activate to Meta for lookalike</span>
+          </div>
+        </div>
+        <div class="ai-input">
+          <div class="ai-input-box">
+            <span style="color:#888;margin-right:8px;">＋</span>
+            <input type="text" placeholder="Ask about Experience Platform">
+            <span class="send">➤</span>
+          </div>
+          <div class="ai-disclaimer">AI-generated responses may be inaccurate. Be sure to double-check responses and sources.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
